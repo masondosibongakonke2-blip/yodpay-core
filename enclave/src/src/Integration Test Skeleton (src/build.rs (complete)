@@ -1,0 +1,13 @@
+fn main() {
+    cc::Build::new()
+        .cpp(true)
+        .file("enclave/enclave.cpp")
+        .include("enclave")
+        .flag_if_supported("-std=c++20")
+        .flag_if_supported("-fPIC")
+        .compile("yodpay_enclave");
+
+    println!("cargo:rerun-if-changed=enclave/enclave.cpp");
+    println!("cargo:rerun-if-changed=enclave/enclave.hpp");
+    println!("cargo:rustc-link-lib=static=yodpay_enclave");
+}
