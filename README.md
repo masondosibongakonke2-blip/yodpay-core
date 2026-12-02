@@ -39,7 +39,8 @@ YODPAY is designed to move value even when normal internet is unavailable, using
 - **Dynamic Signed QR Codes** — Time-bound, cryptographically signed QR payloads that allow two phones with zero internet, Bluetooth, or NFC to transfer signed money optically. Works on every budget smartphone (critical for emerging markets).
 - **P2P Local Beaming** — Direct device-to-device transfer over Bluetooth Low Energy (BLE) and Wi-Fi Direct for fast, air-gapped settlement in close proximity.
 - **WhatsApp / Email / SMS Tokens** — Dual-confirmation and recovery payloads that can be delivered over existing messaging channels once any connectivity returns.
-- **Satellite Burst-Sync** — Integration with the Gideon Satellite Terminal that queues offline state under strict limits and only transmits during real satellite pass windows.
+  
+- 
 
 - - **Satellite Burst-Sync (Optional)** — Deep isolation support can be enabled through the [Gideon Satellite Terminal](https://github.com/masondosibongakonke2-blip/gideon-satellite-terminal-), which queues offline state and performs controlled burst synchronization during satellite pass windows.
 
