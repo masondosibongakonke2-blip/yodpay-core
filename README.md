@@ -41,6 +41,8 @@ YODPAY is designed to move value even when normal internet is unavailable, using
 - **WhatsApp / Email / SMS Tokens** — Dual-confirmation and recovery payloads that can be delivered over existing messaging channels once any connectivity returns.
 - **Satellite Burst-Sync** — Integration with the Gideon Satellite Terminal that queues offline state under strict limits and only transmits during real satellite pass windows.
 
+- - **Satellite Burst-Sync (Optional)** — Deep isolation support can be enabled through the [Gideon Satellite Terminal](https://github.com/masondosibongakonke2-blip/gideon-satellite-terminal-), which queues offline state and performs controlled burst synchronization during satellite pass windows.
+
 ### Connectivity Coverage
 
 | Connectivity Level              | Transport Method              | How YODPAY Moves Value |
