@@ -80,3 +80,11 @@ Gideon_Mesh_Contrarian_Thesis_and_Architecture.md
 README.md
 
 LICENSE
+---
+
+## License
+
+This project is licensed under the **MIT License**.  
+See the [LICENSE](LICENSE) file for details.
+
+---
