@@ -1,0 +1,25 @@
+pub struct YodPayNode {
+    // ... your existing fields ...
+    pub identity_registry: IdentityRegistry,
+    pub immune: ImmuneFilter,
+    pub janitor: Janitor,
+    pub orbital: OrbitalScheduler,
+    pub seen_nonces: std::collections::HashSet<u64>,
+    pub temp_buffers: Vec<Vec<u8>>,
+}
+
+impl YodPayNode {
+    pub fn new() -> Self {
+        let canary_secret = [42u8; 32]; // replace with real random later
+
+        Self {
+            // ... existing initialization ...
+            identity_registry: IdentityRegistry::default(),
+            immune: ImmuneFilter::new(canary_secret),
+            janitor: Janitor::new(),
+            orbital: OrbitalScheduler::new(),
+            seen_nonces: std::collections::HashSet::new(),
+            temp_buffers: Vec::new(),
+        }
+    }
+}
