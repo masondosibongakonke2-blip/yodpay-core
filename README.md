@@ -28,8 +28,36 @@ This repository contains a complete working protocol foundation, including adapt
 - Telemetry-driven network mode switching  
 - Local mesh networking abstraction  
 - Deterministic reconciliation layer  
-- Structured key management  
+- Structured key management
+- 
+## Advanced Security, Identity & Orbital Layers (v2)
 
+YODPAY includes a second generation of edge defenses and identity controls designed for real-world constrained environments.
+
+### Hardware-Bound Identity & Offline Risk Controls
+- Users receive a human-readable cryptographic handle (e.g. `@thabo.yod`) permanently bound to an Ed25519 keypair inside the device secure enclave.
+- Tiered trust model (Standard / Merchant / Enterprise) with configurable offline spend limits and hop-count restrictions.
+- Strict hop counters prevent endless peer-to-peer laundering of funds without eventual online or satellite reconciliation.
+- Designed to be currency-agnostic — all limits are expressed in abstract units.
+
+### Pre-Execution Immune Filter
+- All incoming QR, BLE, and satellite payloads are quarantined in a zero-trust sandbox before they can touch the ledger.
+- Deterministic parsers reject malformed or out-of-bounds data.
+- Mathematical state invariants verify that every balance change is a valid signed delta.
+- Cryptographic canary decoys detect modified clients, emulators, or spoofing attempts.
+- Local fraud proofs can be gossiped to neighboring devices for rapid quarantine of rogue keys.
+
+### Edge Janitor (Background Hygiene)
+- Continuously vacuums expired temporary buffers and partial handshake state.
+- Compacts sequential nonce histories into rolling hash roots to keep storage small.
+- Supports automatic rotation of ephemeral session keys.
+- Produces signed Hygiene Receipts that can be inspected during security audits.
+
+### Bluetooth-to-Satellite Burst-Sync
+- Optional integration with the [Gideon Satellite Terminal](https://github.com/masondosibongakonke2-blip/gideon-satellite-terminal-).
+- Compresses offline batches into ultra-compact binary frames suitable for BLE-to-LEO uplinks.
+- Orbital pass scheduler activates the radio only during short satellite windows to preserve battery.
+- Enables true deep-isolation settlement when terrestrial networks are completely unavailable.
 ---
 
 ## Multi-Modal Transport Layer
@@ -43,6 +71,7 @@ YODPAY is designed to move value even when normal internet is unavailable, using
 - 
 
 - - **Satellite Burst-Sync (Optional)** — Deep isolation support can be enabled through the [Gideon Satellite Terminal](https://github.com/masondosibongakonke2-blip/gideon-satellite-terminal-), which queues offline state and performs controlled burst synchronization during satellite pass windows.
+  - 
 
 ### Connectivity Coverage
 
