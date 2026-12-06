@@ -1,0 +1,4 @@
+zeroize = "1"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+rand = "0.8"
