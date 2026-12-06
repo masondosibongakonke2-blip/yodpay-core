@@ -1,0 +1,35 @@
+fn main() {
+    let mut node = YodPayNode::new();
+
+    // Example: register a local identity
+    let my_id = Identity::new(
+        "@founder.yod".to_string(),
+        [0u8; 32], // replace with real public key
+        TrustTier::Enterprise,
+    );
+    node.identity_registry.register(my_id);
+
+    loop {
+        // 1. Poll for incoming QR / BLE / mesh packets
+        // let raw = receive_from_transport();
+        // let _ = node.ingest_raw_payload(&raw);
+
+        // 2. Run periodic hygiene
+        node.run_maintenance();
+
+        // 3. Check if we are in a satellite pass window
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs();
+
+        if node.orbital.is_pass_window_open(now) {
+            // Build and send a compact batch
+            // let batch = pack_batch(...);
+            // send_via_ble(&batch);
+            node.orbital.mark_pass_used(now);
+        }
+
+        std::thread::sleep(std::time::Duration::from_secs(2));
+    }
+}
