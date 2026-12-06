@@ -1,0 +1,21 @@
+impl YodPayNode {
+    /// Call this for every QR, BLE, or satellite payload
+    pub fn ingest_raw_payload(&mut self, raw: &[u8]) -> Result<(), ImmuneError> {
+        // 1. Sanitize
+        let clean = self.immune.sanitize_raw(raw)?;
+
+        // 2. Canary check
+        self.immune.check_canary(&clean)?;
+
+        // 3. (Optional) Deserialize into OfflineToken here
+        // let token: OfflineToken = bincode::deserialize(&clean)?;
+
+        // 4. Freshness / double-spend check
+        // self.immune.check_token_freshness(&token, &self.seen_nonces)?;
+
+        // 5. If everything passes → hand to your normal consensus / ledger logic
+        // self.process_valid_token(token)?;
+
+        Ok(())
+    }
+}
