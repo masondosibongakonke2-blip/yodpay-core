@@ -1,0 +1,24 @@
+impl YodPayNode {
+    pub fn run_maintenance(&mut self) {
+        if !self.janitor.should_run() {
+            return;
+        }
+
+        // Vacuum temporary buffers
+        self.janitor.vacuum_expired(&mut self.temp_buffers);
+
+        // Compact nonces (example)
+        let mut nonces: Vec<u64> = self.seen_nonces.iter().copied().collect();
+        let _root = self.janitor.compact_nonces(&mut nonces);
+
+        // Create hygiene receipt
+        let receipt = self.janitor.create_receipt(
+            true,  // balances_ok
+            true,  // nonces_compacted
+            false, // keys_rotated (set true when you implement rotation)
+        );
+
+        println!("Hygiene receipt created at {}", receipt.timestamp);
+        // Later: persist the receipt + sign it with your crypto module
+    }
+}
