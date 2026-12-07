@@ -58,6 +58,17 @@ YODPAY includes a second generation of edge defenses and identity controls desig
 - Compresses offline batches into ultra-compact binary frames suitable for BLE-to-LEO uplinks.
 - Orbital pass scheduler activates the radio only during short satellite windows to preserve battery.
 - Enables true deep-isolation settlement when terrestrial networks are completely unavailable.
+- ## Protocol-Native Active Defense & Mesh Quarantine
+
+YODPAY implements a strict, legal high-press defense model designed for auditors and banks:
+
+- **Pre-Execution Intercept** — Every incoming QR, BLE, or satellite packet is held in a zero-trust sandbox. Invalid signatures, nonces, or state transitions are dropped before they can touch the ledger.
+- **Gossip Quarantine (Red Card)** — When a node detects fraud (double-spend, invalid signature, canary trigger, etc.), it creates a signed Fraud Proof and gossips it to nearby peers. Honest nodes immediately blacklist the rogue public key.
+- **Cryptographic Tarpits** — Suspicious peers can be placed into a tarpit that requires them to solve proof-of-work challenges, exhausting their resources while protecting real users.
+- **Forensic Evidence Capture** — Triggered canaries and confirmed attacks generate sealed Forensic Receipts. These are uploaded to partner banks and fraud teams as soon as any connectivity returns.
+- **Edge Janitor Purge** — After rejecting malicious input, temporary buffers and tainted state are immediately zeroized.
+
+This design is purely defensive. It never sends attack payloads outward. It traps, isolates, and documents bad actors inside the protocol — the approach security auditors and regulated institutions expect.
 ---
 
 ## Multi-Modal Transport Layer
