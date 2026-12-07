@@ -1,0 +1,105 @@
+impl YodPayNode {
+    /// Main entry point for every incoming packet (QR / BLE / Mesh / Satellite)
+    pub fn process_incoming_packet(
+        &mut self,
+        raw_payload: &[u8],
+        sender_pubkey: [u8; 32],
+        my_pubkey: [u8; 32],
+    ) -> Result<(), String> {
+        // -------------------------------------------------------
+        // 1. PRE-EXECUTION IMMUNE FILTER (Intercept before the box)
+        // -------------------------------------------------------
+        let clean = match self.immune.sanitize_raw(raw_payload) {
+            Ok(data) => data,
+            Err(_) => {
+                // Immediately quarantine + create forensic evidence
+                let proof = self.defense.quarantine(
+                    sender_pubkey,
+                    FraudReason::MalformedPayload,
+                    raw_payload,
+                    my_pubkey,
+                );
+                self.defense.create_forensic_receipt(
+                    sender_pubkey,
+                    FraudReason::MalformedPayload,
+                    raw_payload,
+                    false,
+                    my_pubkey,
+                );
+                self.purge_after_attack();
+                return Err("Malformed payload – node quarantined".into());
+            }
+        };
+
+        // Canary check
+        if let Err(_) = self.immune.check_canary(&clean) {
+            let _proof = self.defense.quarantine(
+                sender_pubkey,
+                FraudReason::CanaryTriggered,
+                &clean,
+                my_pubkey,
+            );
+            self.defense.create_forensic_receipt(
+                sender_pubkey,
+                FraudReason::CanaryTriggered,
+                &clean,
+                false,
+                my_pubkey,
+            );
+            self.purge_after_attack();
+            return Err("Canary triggered – possible tampered client".into());
+        }
+
+        // -------------------------------------------------------
+        // 2. ACTIVE DEFENSE CHECKS
+        // -------------------------------------------------------
+        if self.defense.is_quarantined(&sender_pubkey) {
+            // Already blacklisted – drop silently or put deeper into tarpit
+            self.defense.send_to_tarpit(sender_pubkey);
+            return Err("Sender is quarantined".into());
+        }
+
+        // Example: nonce / double-spend check (you already have seen_nonces)
+        // if nonce already used → treat as double spend
+        // let token = deserialize...
+        // if self.seen_nonces.contains(&token.nonce) {
+        //     let _proof = self.defense.quarantine(
+        //         sender_pubkey,
+        //         FraudReason::DoubleSpendAttempt,
+        //         &clean,
+        //         my_pubkey,
+        //     );
+        //     self.purge_after_attack();
+        //     return Err("Double spend attempt".into());
+        // }
+
+        // -------------------------------------------------------
+        // 3. IF EVERYTHING PASSES → normal processing
+        // -------------------------------------------------------
+        // self.process_valid_transaction(...)?;
+
+        Ok(())
+    }
+
+    /// Called after any attack is detected
+    fn purge_after_attack(&mut self) {
+        // 3. EDGE JANITOR – Clear the danger zone
+        self.janitor.vacuum_expired(&mut self.temp_buffers);
+
+        // Optional: rotate ephemeral keys here later
+        // self.rotate_session_keys();
+    }
+
+    /// Call this periodically (or when coming online)
+    pub fn gossip_pending_fraud_proofs(&self) -> Vec<FraudProof> {
+        // In real implementation you would store generated proofs
+        // and return the ones ready to broadcast over BLE/QR/mesh
+        vec![]
+    }
+
+    /// Apply a fraud proof received from a peer
+    pub fn receive_gossip_proof(&mut self, proof: FraudProof) {
+        // TODO: Verify signature with your crypto module first
+        self.defense.apply_gossip_proof(&proof);
+    }
+}
