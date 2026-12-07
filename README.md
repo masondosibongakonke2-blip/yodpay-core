@@ -103,6 +103,17 @@ Security is built into the protocol itself rather than added as an afterthought:
 - **Hardware Enclave Limits** — Private keys and critical counters are designed to live inside hardware security modules (Android StrongBox / TEE or iOS Secure Enclave), combined with monotonic counters.
 - **Tiered Offline Risk Controls** — Spending limits and confirmation requirements automatically tighten as network conditions degrade or behavioral risk rises.
 
+- How the flow works (simple summary)
+ImmuneFilter catches dirty packets early (sandbox + canary).
+If anything is wrong → ActiveDefense immediately:
+Blacklists the rogue public key
+Creates a signed Fraud Proof
+Creates a Forensic Receipt
+Janitor instantly cleans temporary buffers and tainted state.
+When the phone later has connectivity, Forensic Receipts can be uploaded to partner banks.
+This is the exact “high-press” defensive loop auditors like:
+Intercept → Quarantine → Purge → Evidence.
+
 ---
 
 ## Repository Structure
