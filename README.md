@@ -2,7 +2,6 @@
 
 **Offline-first payment protocol for partitioned and constrained networks.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 YODPAY is the first product of **Gideon Mesh** — an edge-first architecture designed to keep critical coordination and value transfer alive when central networks and power grids fail.
 
@@ -132,13 +131,5 @@ enclave/                     # Hardware enclave related code
 gideon_mesh_simulator.py     # Interactive adaptive consensus simulator
 Gideon_Mesh_Contrarian_Thesis_and_Architecture.md
 README.md
-
-LICENSE
----
-
-## License
-
-This project is licensed under the **MIT License**.  
-See the [LICENSE](LICENSE) file for details.
 
 ---
